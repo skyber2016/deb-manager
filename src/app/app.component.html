@@ -1,0 +1,52 @@
+<app-update-banner />
+
+<app-toolbar
+  [appVersion]="appVersion"
+  (search)="onSearch($event)"
+  (importDeb)="onImport()"
+  (refresh)="onRefresh()"
+  (checkUpdate)="onCheckUpdate()"
+/>
+
+<main class="main-content">
+  @if (statusMessage) {
+    <div class="status-bar">
+      <span>{{ statusMessage }}</span>
+    </div>
+  }
+
+  @if (showInstallPanel) {
+    <app-install-panel
+      (installed)="onInstalled()"
+      (close)="closeInstallPanel()"
+    />
+  }
+
+  <div class="content-area">
+    <app-package-list
+      [packages]="filteredPackages"
+      [loading]="loading"
+      [selectedPackage]="selectedPackage"
+      (selectPackage)="onSelectPackage($event)"
+      (removePackage)="onRemovePackage($event)"
+      (updatePackage)="onUpdatePackage($event)"
+    />
+  </div>
+
+  <footer class="status-footer">
+    <span>{{ packageCount }} packages installed</span>
+    <span class="footer-sep">•</span>
+    <span>Deb Manager v{{ appVersion }}</span>
+  </footer>
+</main>
+
+@if (showConfirmDialog) {
+  <app-confirm-dialog
+    [title]="confirmTitle"
+    [message]="confirmMessage"
+    [confirmText]="confirmText"
+    [type]="confirmType"
+    (confirm)="onConfirm()"
+    (cancel)="onCancel()"
+  />
+}

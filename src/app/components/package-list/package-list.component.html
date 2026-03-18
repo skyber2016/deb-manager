@@ -1,0 +1,60 @@
+<div class="package-list-container">
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <span>Loading packages...</span>
+    </div>
+  } @else if (packages.length === 0) {
+    <div class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+      </svg>
+      <p>No packages found</p>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="package-table">
+        <thead>
+          <tr>
+            <th class="col-name">Package</th>
+            <th class="col-version">Version</th>
+            <th class="col-size">Size</th>
+            <th class="col-desc">Description</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pkg of packages; track pkg.name) {
+            <tr
+              class="package-row"
+              [class.selected]="selectedPackage?.name === pkg.name"
+              (click)="onSelect(pkg)"
+            >
+              <td class="col-name">
+                <span class="pkg-name">{{ pkg.name }}</span>
+              </td>
+              <td class="col-version">
+                <span class="version-badge">{{ pkg.version }}</span>
+              </td>
+              <td class="col-size">{{ pkg.size }}</td>
+              <td class="col-desc">{{ pkg.description }}</td>
+              <td class="col-actions">
+                <button class="action-btn action-update" title="Update" (click)="onUpdate($event, pkg)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                  </svg>
+                </button>
+                <button class="action-btn action-remove" title="Remove" (click)="onRemove($event, pkg)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
